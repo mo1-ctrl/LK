@@ -1,0 +1,34 @@
+{
+  "questions": [
+    {
+      "text": "How many chambers does the human heart have?",
+      "options": ["2", "3", "4", "6"],
+      "correct": 2,
+      "explanation": "The human heart has 4 chambers: right atrium, right ventricle, left atrium, and left ventricle. The right side receives deoxygenated blood from the body and sends it to the lungs; the left side receives oxygenated blood from the lungs and pumps it to the body."
+    },
+    {
+      "text": "What is the normal resting heart rate for adults?",
+      "options": ["40–60 bpm", "60–100 bpm", "100–120 bpm", "120–160 bpm"],
+      "correct": 1,
+      "explanation": "A normal resting heart rate for healthy adults ranges from 60 to 100 beats per minute. Values below 60 bpm (bradycardia) or above 100 bpm (tachycardia) may indicate a condition requiring evaluation."
+    },
+    {
+      "text": "Which vessel carries oxygenated blood from the lungs to the heart?",
+      "options": ["Pulmonary artery", "Aorta", "Pulmonary vein", "Superior vena cava"],
+      "correct": 2,
+      "explanation": "The pulmonary veins are unique — they are the only veins in the body that carry oxygen-rich blood. They transport oxygenated blood from the lungs to the left atrium of the heart, completing pulmonary circulation."
+    },
+    {
+      "text": "What does the left ventricle do?",
+      "options": ["Receives blood from lungs", "Pumps blood to the lungs", "Pumps blood to the entire body", "Stores deoxygenated blood"],
+      "correct": 2,
+      "explanation": "The left ventricle is the most muscular chamber of the heart. It pumps oxygenated blood through the aorta to the entire body. Its thick walls generate the high pressure needed for systemic circulation."
+    },
+    {
+      "text": "What is the primary function of the sinoatrial (SA) node?",
+      "options": ["Contract the ventricles", "Act as the heart's natural pacemaker", "Prevent backflow of blood", "Carry electrical impulses to arms"],
+      "correct": 1,
+      "explanation": "The SA node, located in the right atrium, is the heart's natural pacemaker. It generates electrical impulses that initiate each heartbeat, typically at 60–100 impulses per minute in a healthy adult at rest."
+    }
+  ]
+}

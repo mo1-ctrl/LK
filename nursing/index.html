@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="siteTitle">NursingPro</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand" id="navBrand" onclick="App.logout() || App.showPage('home') || App.renderHome()">NursingPro<span class="dot">.</span></div>
+  <div id="navActions" class="nav-actions"></div>
+</nav>
+
+<!-- SITE HEADER -->
+<div class="site-header" id="siteHeader">
+  <h1 id="sitePlatformName">NursingPro</h1>
+  <p id="siteHeaderText">Your Complete Nursing Study Platform</p>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card"><div class="si">📚</div><div class="sn" id="homeStatSubjects">0</div><div class="sl">Subjects</div></div>
+      <div class="stat-card"><div class="si">📘</div><div class="sn" id="homeStatLessons">0</div><div class="sl">Lessons</div></div>
+      <div class="stat-card"><div class="si">✅</div><div class="sn" id="homeStatQuizzes">0</div><div class="sl">Quizzes</div></div>
+    </div>
+    <div class="section-title">Choose Your Year</div>
+    <div class="years-grid" id="yearsGrid"></div>
+    <div style="background:linear-gradient(135deg,#0f4c81,#2d7fd4);border-radius:var(--radius);padding:2rem;margin-top:2rem;color:#fff;text-align:center;">
+      <div style="font-size:1.8rem;margin-bottom:10px;">🏥</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:8px;">Ready to start learning?</h2>
+      <p style="opacity:0.82;font-size:0.9rem;margin-bottom:1.2rem;">Sign in or create a free account to access all materials and quizzes.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="App.showPage('register')">Create Account</button>
+        <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.4);" onclick="App.showPage('login')">Sign In</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div class="page" id="page-login">
+  <div class="container-sm">
+    <div class="auth-card">
+      <div class="auth-logo">Nursing<span>Pro</span></div>
+      <h2 style="text-align:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:0.3rem;">Sign In</h2>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.88rem;margin-bottom:1.5rem;">Welcome back! Enter your credentials.</p>
+      <div id="loginAlert"></div>
+      <div class="form-group"><label>Email</label><input type="email" class="form-control" id="loginEmail" placeholder="you@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" class="form-control" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')App.doLogin()"></div>
+      <button class="btn btn-primary btn-full mt-2" onclick="App.doLogin()">Sign In</button>
+      <div class="divider"></div>
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);">Don't have an account? <a style="color:var(--primary-light);font-weight:700;cursor:pointer;" onclick="App.showPage('register')">Register</a></p>
+      <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:0.8rem;">Admin: admin@nursingpro.com / admin123</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER ===== -->
+<div class="page" id="page-register">
+  <div class="container-sm">
+    <div class="auth-card">
+      <div class="auth-logo">Nursing<span>Pro</span></div>
+      <h2 style="text-align:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:0.3rem;">Create Account</h2>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.88rem;margin-bottom:1.5rem;">Join NursingPro and start studying!</p>
+      <div id="regAlert"></div>
+      <div class="form-group"><label>Full Name</label><input type="text" class="form-control" id="regName" placeholder="Your name"></div>
+      <div class="form-group"><label>Email</label><input type="email" class="form-control" id="regEmail" placeholder="you@email.com"></div>
+      <div class="form-group"><label>Password (min 6 characters)</label><input type="password" class="form-control" id="regPass" placeholder="••••••••"></div>
+      <div class="form-group"><label>Your Year</label>
+        <select class="form-control" id="regYear">
+          <option value="1">Year 1</option><option value="2">Year 2</option>
+          <option value="3">Year 3</option><option value="4">Year 4</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full mt-2" onclick="App.doRegister()">Create Account</button>
+      <div class="divider"></div>
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);">Already registered? <a style="color:var(--primary-light);font-weight:700;cursor:pointer;" onclick="App.showPage('login')">Sign In</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== YEAR PAGE ===== -->
+<div class="page" id="page-year">
+  <div class="container">
+    <div class="breadcrumb"><a onclick="App.showPage('home');App.renderHome()">Home</a><span>›</span><span id="bcYear"></span></div>
+    <div class="section-title" id="yearPageTitle"></div>
+    <div class="subjects-grid" id="subjectsGrid"></div>
+  </div>
+</div>
+
+<!-- ===== SUBJECT PAGE ===== -->
+<div class="page" id="page-subject">
+  <div class="container">
+    <div class="breadcrumb">
+      <a onclick="App.showPage('home');App.renderHome()">Home</a><span>›</span>
+      <a onclick="App.openYear(App._currentSubject?.yearId)" id="bcSubjYear"></a><span>›</span>
+      <span id="bcSubj"></span>
+    </div>
+    <div class="lesson-hero">
+      <h2 id="subjPageTitle"></h2>
+      <p id="subjPageDesc"></p>
+    </div>
+    <div class="section-title">Lessons</div>
+    <div class="lessons-list" id="lessonsList"></div>
+  </div>
+</div>
+
+<!-- ===== LESSON PAGE ===== -->
+<div class="page" id="page-lesson">
+  <div class="container-md">
+    <div class="breadcrumb">
+      <a onclick="App.showPage('home');App.renderHome()">Home</a><span>›</span>
+      <a onclick="App.openYear(App._currentSubject?.yearId)" id="bcLessonYear"></a><span>›</span>
+      <a onclick="App.openSubject(App._currentLesson?.subjectId)" id="bcLessonSubj"></a><span>›</span>
+      <span id="bcLesson"></span>
+    </div>
+    <div class="lesson-hero">
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonDesc"></p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="content-tabs">
+      <button class="tab-btn active" id="tab-lecture-btn" onclick="App.switchTab('tab-lecture')">📄 Lecture PDF</button>
+      <button class="tab-btn" id="tab-summary-btn" onclick="App.switchTab('tab-summary')">📋 Summary PDF</button>
+      <button class="tab-btn" id="tab-quiz-btn" onclick="App.switchTab('tab-quiz')">✅ Quiz</button>
+    </div>
+
+    <!-- Lecture PDF -->
+    <div class="tab-content active" id="tab-lecture-content">
+      <div class="card">
+        <div class="pdf-section">
+          <div class="pdf-icon">📄</div>
+          <h3>Lecture PDF</h3>
+          <p id="pdfFileName" style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.5rem;"></p>
+          <div class="btn-row" style="justify-content:center;">
+            <a id="pdfDownloadBtn" href="#" download class="btn btn-primary">⬇ Download PDF</a>
+            <a id="pdfViewBtn" href="#" target="_blank" class="btn btn-outline">🔍 View in Browser</a>
+          </div>
+          <p class="text-muted mt-2" style="font-size:0.8rem;">File location: <code>assets/lessons/[filename]</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary PDF -->
+    <div class="tab-content" id="tab-summary-content">
+      <div class="card">
+        <div class="pdf-section">
+          <div class="pdf-icon">📋</div>
+          <h3>Summary PDF</h3>
+          <p id="summaryFileName" style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.5rem;"></p>
+          <div class="btn-row" style="justify-content:center;">
+            <a id="summaryDownloadBtn" href="#" download class="btn btn-primary">⬇ Download Summary</a>
+            <a id="summaryViewBtn" href="#" target="_blank" class="btn btn-outline">🔍 View in Browser</a>
+          </div>
+          <p class="text-muted mt-2" style="font-size:0.8rem;">File location: <code>assets/lessons/[filename]</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Tab -->
+    <div class="tab-content" id="tab-quiz-content">
+      <div id="quizAvailable">
+        <div class="card" style="text-align:center;padding:2.5rem;">
+          <div style="font-size:2.5rem;margin-bottom:12px;">✅</div>
+          <h3 style="font-family:'Syne',sans-serif;color:var(--primary);margin-bottom:8px;">Quiz Ready</h3>
+          <p class="text-muted mb-2"><span id="quizQCount">0</span> multiple choice questions — instant feedback after each answer</p>
+          <ul style="text-align:left;max-width:320px;margin:0 auto 1.5rem;font-size:0.88rem;color:var(--text-muted);line-height:1.9;">
+            <li>✔ Instant correction after each answer</li>
+            <li>✔ Full explanation shown automatically</li>
+            <li>✔ Sound feedback (correct / wrong)</li>
+            <li>✔ Countdown timer</li>
+            <li>✔ Pass/fail result with review</li>
+          </ul>
+          <button class="btn btn-primary" onclick="App.startQuiz()">Start Quiz →</button>
+        </div>
+      </div>
+      <div id="quizUnavailable" style="display:none;">
+        <div class="empty-state"><div class="ei">📭</div><p>No quiz available for this lesson yet.<br>The admin will add it soon.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div class="page" id="page-quiz">
+  <div class="container-md">
+    <div class="quiz-topbar">
+      <div>
+        <h3 id="quizTitle">Quiz</h3>
+        <div style="font-size:0.8rem;opacity:0.75;margin-top:2px;">Answer all questions before time runs out</div>
+      </div>
+      <div class="timer-pill" id="timerPill">
+        <div class="timer-num" id="timerDisplay">--:--</div>
+        <div class="timer-lbl">Time Left</div>
+      </div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="q-dots" id="qDots"></div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div class="page" id="page-result">
+  <div class="container-md">
+    <div class="result-hero">
+      <div style="font-size:0.88rem;opacity:0.75;margin-bottom:6px;" id="rLesson"></div>
+      <div class="r-score" id="rScore">0%</div>
+      <div class="r-verdict" id="rVerdict"></div>
+    </div>
+    <div class="r-stats">
+      <div class="r-stat"><div class="rv" style="color:var(--success);" id="rCorrect">0</div><div class="rl">Correct</div></div>
+      <div class="r-stat"><div class="rv" style="color:var(--danger);" id="rWrong">0</div><div class="rl">Wrong</div></div>
+      <div class="r-stat"><div class="rv" style="color:var(--text-muted);" id="rUnanswered">0</div><div class="rl">Unanswered</div></div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-title">Answer Review</div>
+      <div id="reviewList"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="App.openLesson(App._currentLesson?.id)">← Back to Lesson</button>
+      <button class="btn btn-outline" onclick="App.startQuiz()">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="page" id="page-admin">
+  <div class="adm-layout">
+    <aside class="adm-sidebar">
+      <div class="adm-logo">Nursing<span>Pro</span></div>
+      <div class="adm-grp">عام</div>
+      <button class="sb active" id="sb-dashboard" onclick="Admin.switch('dashboard')">📊 لوحة التحكم</button>
+      <div class="adm-grp">المحتوى</div>
+      <button class="sb" id="sb-subjects" onclick="Admin.switch('subjects')">📚 المواد</button>
+      <button class="sb" id="sb-content" onclick="Admin.switch('content')">📘 الدروس</button>
+      <button class="sb" id="sb-upload" onclick="Admin.switch('upload')">⬆ رفع الملفات</button>
+      <div class="adm-grp">المستخدمون</div>
+      <button class="sb" id="sb-students" onclick="Admin.switch('students')">👥 الطلاب</button>
+      <div class="adm-grp">بيانات مشتركة</div>
+      <button class="sb" id="sb-sheets" onclick="Admin.switch('sheets')">📊 Google Sheets</button>
+      <div class="adm-grp">الإعدادات</div>
+      <button class="sb" id="sb-settings" onclick="Admin.switch('settings')">⚙ الإعدادات</button>
+    </aside>
+
+    <div style="min-width:0;">
+
+      <!-- Dashboard -->
+      <div class="adm-sec active" id="adm-dashboard">
+        <div class="section-title">Dashboard</div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="si">📚</div><div class="sn" id="adm-s-subjects">0</div><div class="sl">Subjects</div></div>
+          <div class="stat-card"><div class="si">📘</div><div class="sn" id="adm-s-lessons">0</div><div class="sl">Lessons</div></div>
+          <div class="stat-card"><div class="si">👥</div><div class="sn" id="adm-s-students">0</div><div class="sl">Students</div></div>
+          <div class="stat-card"><div class="si">🏆</div><div class="sn" id="adm-s-results">0</div><div class="sl">Quiz Attempts</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Quick Guide</div>
+          <ol style="padding-right:1.2rem;line-height:2;font-size:0.9rem;color:var(--text-muted);">
+            <li>Go to <strong>Subjects</strong> → add subjects to each year</li>
+            <li>Go to <strong>Lessons</strong> → add lessons to subjects, enter PDF filenames</li>
+            <li>Go to <strong>Upload Files</strong> → upload your quiz JSON files</li>
+            <li>Place your PDF files in the <code>assets/lessons/</code> folder</li>
+            <li>Place sound files in <code>assets/sounds/</code> (correct.mp3, wrong.mp3, pass.mp3, fail.mp3)</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Subjects -->
+      <div class="adm-sec" id="adm-subjects">
+        <div class="flex-between mb-3">
+          <div class="section-title" style="margin-bottom:0;">Subjects</div>
+          <button class="btn btn-primary btn-sm" onclick="Admin.openAddSubject()">+ Add Subject</button>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table><thead><tr><th>Subject</th><th>Year</th><th>Lessons</th><th>Actions</th></tr></thead>
+            <tbody id="admSubjectTbody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons -->
+      <div class="adm-sec" id="adm-content">
+        <div class="flex-between mb-3">
+          <div class="section-title" style="margin-bottom:0;">Lessons</div>
+          <button class="btn btn-primary btn-sm" onclick="Admin.openAddLesson()">+ Add Lesson</button>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table><thead><tr><th>Lesson</th><th>Subject</th><th>Year</th><th>Lecture PDF</th><th>Quiz</th><th>Actions</th></tr></thead>
+            <tbody id="admLessonTbody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Files -->
+      <div class="adm-sec" id="adm-upload">
+        <div class="section-title">Upload Files</div>
+
+        <div class="card mb-3">
+          <div class="card-title">📄 PDF Files (Lecture & Summary)</div>
+          <div class="alert alert-info">
+            PDF files cannot be uploaded through the browser due to security restrictions.<br><br>
+            <strong>How to add PDFs:</strong> Place your PDF files directly in the <code>assets/lessons/</code> folder on your computer. Then when creating a lesson, enter the exact filename (e.g. <code>anatomy-ch1.pdf</code>).
+          </div>
+          <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;font-size:0.87rem;line-height:1.9;border:1px solid var(--border);">
+            <strong>File naming guide:</strong><br>
+            📄 Lecture PDF: e.g. <code>anatomy-cardiovascular.pdf</code><br>
+            📋 Summary PDF: e.g. <code>anatomy-cardiovascular-summary.pdf</code><br>
+            All files go inside: <code>assets/lessons/</code>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-title">✅ Quiz JSON File</div>
+          <p class="text-muted mb-2">Upload a quiz JSON file for any lesson. The file must follow this exact format:</p>
+          <div style="background:#1e293b;color:#e2e8f0;padding:1rem;border-radius:var(--radius-sm);font-family:monospace;font-size:0.8rem;line-height:1.8;overflow-x:auto;margin-bottom:1rem;">
+{<br>
+&nbsp;&nbsp;"questions": [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"text": "Your question here?",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"options": ["Option A", "Option B", "Option C", "Option D"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"correct": 1,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"explanation": "This explains why option B is correct..."<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;]<br>
+}
+          </div>
+          <p class="text-muted mb-2" style="font-size:0.82rem;"><strong>Note:</strong> "correct" is the index (0=A, 1=B, 2=C, 3=D). Name your file to match the lesson (e.g. <code>anatomy-cardiovascular-quiz.json</code>)</p>
+          <div class="upload-area" onclick="document.getElementById('quizFileInput').click()">
+            <input type="file" id="quizFileInput" accept=".json" style="display:none" onchange="Admin.uploadQuizFile(this)">
+            <div class="ua-icon">📂</div>
+            <p>Click to select a quiz JSON file</p>
+            <div id="uploadedQuizName" class="file-tag" style="display:none;margin:0 auto;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔊 Sound Files</div>
+          <div class="alert alert-info">Place these MP3 files in the <code>assets/sounds/</code> folder — you add them yourself:</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;text-align:center;border:1px solid var(--border);">
+              <div style="font-size:1.5rem;">✅</div><strong style="font-size:0.88rem;">correct.mp3</strong><br><span class="text-muted" style="font-size:0.78rem;">Right answer sound</span>
+            </div>
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;text-align:center;border:1px solid var(--border);">
+              <div style="font-size:1.5rem;">❌</div><strong style="font-size:0.88rem;">wrong.mp3</strong><br><span class="text-muted" style="font-size:0.78rem;">Wrong answer sound</span>
+            </div>
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;text-align:center;border:1px solid var(--border);">
+              <div style="font-size:1.5rem;">🎉</div><strong style="font-size:0.88rem;">pass.mp3</strong><br><span class="text-muted" style="font-size:0.78rem;">Pass quiz sound</span>
+            </div>
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;text-align:center;border:1px solid var(--border);">
+              <div style="font-size:1.5rem;">📚</div><strong style="font-size:0.88rem;">fail.mp3</strong><br><span class="text-muted" style="font-size:0.78rem;">Fail quiz sound</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Students -->
+      <div class="adm-sec" id="adm-students">
+        <div class="section-title">Students</div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table><thead><tr><th>Name</th><th>Email</th><th>Year</th><th>Quiz Results</th><th>Status</th></tr></thead>
+            <tbody id="admStudentTbody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Sheets -->
+      <div class="adm-sec" id="adm-sheets">
+        <div class="flex-between mb-3">
+          <div class="section-title" style="margin-bottom:0;">📊 بيانات Google Sheets المباشرة</div>
+          <button class="btn btn-primary btn-sm" onclick="Admin.render_sheets()">🔄 تحميل البيانات</button>
+        </div>
+        <div class="alert alert-info mb-3">
+          هذه البيانات تُحفظ في Google Sheets تلقائياً عند تسجيل أي طالب أو أداء أي كويز — تظهر هنا لجميع الأجهزة.
+        </div>
+        <div id="sheetsContent">
+          <div class="empty-state"><div class="ei">📊</div><p>اضغط "تحميل البيانات" لعرض البيانات المشتركة من Google Sheets</p></div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="adm-sec" id="adm-settings">
+        <div class="section-title">Platform Settings</div>
+        <div class="card mb-3">
+          <div class="card-title">General</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Platform Name</label><input type="text" class="form-control" id="setPName"></div>
+            <div class="form-group"><label>Owner Name</label><input type="text" class="form-control" id="setOwner"></div>
+          </div>
+          <div class="form-group"><label>Header Text</label><input type="text" class="form-control" id="setHeader" placeholder="Your Complete Nursing Study Platform"></div>
+          <div class="form-group"><label>Footer Text</label><input type="text" class="form-control" id="setFooter" placeholder="© 2025 NursingPro..."></div>
+        </div>
+        <div class="card mb-3">
+          <div class="card-title">Contact Info</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Email</label><input type="text" class="form-control" id="setEmail" placeholder="contact@email.com"></div>
+            <div class="form-group"><label>Phone</label><input type="text" class="form-control" id="setPhone" placeholder="+20 1xx xxx xxxx"></div>
+            <div class="form-group"><label>WhatsApp Number</label><input type="text" class="form-control" id="setWhatsapp" placeholder="+201xx..."></div>
+            <div class="form-group"><label>Facebook URL</label><input type="text" class="form-control" id="setFacebook" placeholder="https://facebook.com/..."></div>
+          </div>
+        </div>
+        <div class="card mb-3">
+          <div class="card-title">Features</div>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:0.9rem;">
+            <input type="checkbox" id="setSoundOn" style="width:17px;height:17px;">
+            Enable Sound Effects
+          </label>
+        </div>
+        <button class="btn btn-primary" onclick="Admin.saveSettings()">💾 Save Settings</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- Subject Modal -->
+<div class="modal-overlay" id="subjModal">
+  <div class="modal">
+    <div class="modal-hdr"><h3 id="subjModalTitle">Add Subject</h3><button class="modal-close" onclick="App.closeModal('subjModal')">✕</button></div>
+    <div class="form-group"><label>Year</label>
+      <select class="form-control" id="fSubjYearId">
+        <option value="1">Year 1</option><option value="2">Year 2</option>
+        <option value="3">Year 3</option><option value="4">Year 4</option>
+      </select>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Subject Title</label><input type="text" class="form-control" id="fSubjTitle" placeholder="e.g. Pharmacology"></div>
+      <div class="form-group"><label>Icon (emoji)</label><input type="text" class="form-control" id="fSubjIcon" placeholder="💊" maxlength="4"></div>
+    </div>
+    <div class="form-group"><label>Description</label><input type="text" class="form-control" id="fSubjDesc" placeholder="Short description..."></div>
+    <div class="btn-row mt-2">
+      <button class="btn btn-primary" onclick="Admin.saveSubject()">Save</button>
+      <button class="btn btn-outline btn-sm" onclick="App.closeModal('subjModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lesson Modal -->
+<div class="modal-overlay" id="lessonModal">
+  <div class="modal">
+    <div class="modal-hdr"><h3 id="lessonModalTitle">Add Lesson</h3><button class="modal-close" onclick="App.closeModal('lessonModal')">✕</button></div>
+    <div class="form-group"><label>Subject</label><select class="form-control" id="fLessonSubject"></select></div>
+    <div class="form-group"><label>Lesson Title</label><input type="text" class="form-control" id="fLessonTitle" placeholder="e.g. The Cardiovascular System"></div>
+    <div class="form-group"><label>Description</label><input type="text" class="form-control" id="fLessonDesc" placeholder="Brief description..."></div>
+    <hr class="divider">
+    <p class="text-muted mb-2" style="font-size:0.82rem;">Enter the exact filename of each file (place files in <code>assets/lessons/</code> folder):</p>
+    <div class="form-group"><label>📄 Lecture PDF filename</label><input type="text" class="form-control" id="fPdfName" placeholder="e.g. anatomy-cardiovascular.pdf"></div>
+    <div class="form-group"><label>📋 Summary PDF filename</label><input type="text" class="form-control" id="fSummaryPdfName" placeholder="e.g. anatomy-cardiovascular-summary.pdf"></div>
+    <div class="form-group"><label>✅ Quiz JSON filename</label><input type="text" class="form-control" id="fQuizName" placeholder="e.g. anatomy-cardiovascular-quiz.json"></div>
+    <div class="btn-row mt-2">
+      <button class="btn btn-primary" onclick="Admin.saveLesson()">Save Lesson</button>
+      <button class="btn btn-outline btn-sm" onclick="App.closeModal('lessonModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-contacts" id="footerContacts"></div>
+  <div id="siteFooterText"></div>
+</footer>
+
+<script src="data/db.js"></script>
+<script src="js/sheets.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
